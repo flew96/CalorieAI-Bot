@@ -1,0 +1,363 @@
+[
+  {
+    "id": "apple",
+    "name": "apple",
+    "aliases": ["apples", "red apple", "green apple"],
+    "unit_calories": {"serving": 95, "piece": 95, "item": 95},
+    "calories_per_100g": 52,
+    "serving_description": "1 medium apple"
+  },
+  {
+    "id": "banana",
+    "name": "banana",
+    "aliases": ["bananas"],
+    "unit_calories": {"serving": 105, "piece": 105, "item": 105},
+    "calories_per_100g": 89,
+    "serving_description": "1 medium banana"
+  },
+  {
+    "id": "orange",
+    "name": "orange",
+    "aliases": ["oranges"],
+    "unit_calories": {"serving": 62, "piece": 62, "item": 62},
+    "calories_per_100g": 47,
+    "serving_description": "1 medium orange"
+  },
+  {
+    "id": "grapes",
+    "name": "grapes",
+    "aliases": ["red grapes", "green grapes"],
+    "unit_calories": {"serving": 104, "cup": 104},
+    "calories_per_100g": 69,
+    "serving_description": "1 cup grapes"
+  },
+  {
+    "id": "strawberries",
+    "name": "strawberries",
+    "aliases": ["strawberry"],
+    "unit_calories": {"serving": 49, "cup": 49},
+    "calories_per_100g": 32,
+    "serving_description": "1 cup strawberries"
+  },
+  {
+    "id": "blueberries",
+    "name": "blueberries",
+    "aliases": ["blueberry"],
+    "unit_calories": {"serving": 84, "cup": 84},
+    "calories_per_100g": 57,
+    "serving_description": "1 cup blueberries"
+  },
+  {
+    "id": "avocado",
+    "name": "avocado",
+    "aliases": ["avocados"],
+    "unit_calories": {"serving": 240, "piece": 240, "item": 240},
+    "calories_per_100g": 160,
+    "serving_description": "1 medium avocado"
+  },
+  {
+    "id": "bread_slice",
+    "name": "bread",
+    "aliases": ["slice of bread", "bread slice", "toast"],
+    "unit_calories": {"serving": 80, "slice": 80, "piece": 80},
+    "serving_description": "1 slice"
+  },
+  {
+    "id": "bagel",
+    "name": "bagel",
+    "aliases": ["plain bagel"],
+    "unit_calories": {"serving": 245, "piece": 245, "item": 245},
+    "serving_description": "1 medium bagel"
+  },
+  {
+    "id": "rice_cooked",
+    "name": "cooked rice",
+    "aliases": ["white rice", "brown rice", "rice"],
+    "unit_calories": {"serving": 205, "cup": 205},
+    "calories_per_100g": 130,
+    "serving_description": "1 cup cooked"
+  },
+  {
+    "id": "pasta_cooked",
+    "name": "cooked pasta",
+    "aliases": ["spaghetti", "pasta"],
+    "unit_calories": {"serving": 200, "cup": 200},
+    "calories_per_100g": 131,
+    "serving_description": "1 cup cooked"
+  },
+  {
+    "id": "oatmeal_cooked",
+    "name": "cooked oatmeal",
+    "aliases": ["oatmeal", "porridge"],
+    "unit_calories": {"serving": 150, "cup": 150},
+    "calories_per_100g": 68,
+    "serving_description": "1 cup cooked"
+  },
+  {
+    "id": "cereal",
+    "name": "breakfast cereal",
+    "aliases": ["cereal"],
+    "unit_calories": {"serving": 120, "cup": 120},
+    "serving_description": "1 cup"
+  },
+  {
+    "id": "chicken_breast",
+    "name": "cooked chicken breast",
+    "aliases": ["chicken breast", "grilled chicken"],
+    "unit_calories": {"serving": 140, "piece": 140},
+    "calories_per_100g": 165,
+    "serving_description": "3 oz cooked"
+  },
+  {
+    "id": "steak",
+    "name": "cooked steak",
+    "aliases": ["beef steak", "sirloin"],
+    "unit_calories": {"serving": 180, "piece": 180},
+    "calories_per_100g": 250,
+    "serving_description": "3 oz cooked"
+  },
+  {
+    "id": "salmon",
+    "name": "cooked salmon",
+    "aliases": ["salmon", "grilled salmon"],
+    "unit_calories": {"serving": 175, "piece": 175},
+    "calories_per_100g": 208,
+    "serving_description": "3 oz cooked"
+  },
+  {
+    "id": "egg",
+    "name": "egg",
+    "aliases": ["eggs", "scrambled egg", "boiled egg"],
+    "unit_calories": {"serving": 72, "piece": 72, "item": 72},
+    "serving_description": "1 large egg"
+  },
+  {
+    "id": "bacon",
+    "name": "bacon",
+    "aliases": ["bacon slice", "bacon strips"],
+    "unit_calories": {"serving": 43, "slice": 43, "piece": 43},
+    "serving_description": "1 slice"
+  },
+  {
+    "id": "sausage",
+    "name": "sausage",
+    "aliases": ["sausage link", "breakfast sausage"],
+    "unit_calories": {"serving": 130, "piece": 130, "item": 130},
+    "serving_description": "1 link"
+  },
+  {
+    "id": "pizza_cheese_slice",
+    "name": "cheese pizza",
+    "aliases": ["cheese pizza", "pizza slice", "slice of pizza"],
+    "unit_calories": {"serving": 285, "slice": 285, "piece": 285},
+    "serving_description": "1 slice"
+  },
+  {
+    "id": "pizza_pepperoni_slice",
+    "name": "pepperoni pizza",
+    "aliases": ["pepperoni pizza", "pepperoni slice"],
+    "unit_calories": {"serving": 300, "slice": 300, "piece": 300},
+    "serving_description": "1 slice"
+  },
+  {
+    "id": "burger",
+    "name": "hamburger",
+    "aliases": ["burger", "beef burger"],
+    "unit_calories": {"serving": 500, "piece": 500, "item": 500},
+    "serving_description": "1 regular burger"
+  },
+  {
+    "id": "cheeseburger",
+    "name": "cheeseburger",
+    "aliases": ["cheese burger"],
+    "unit_calories": {"serving": 550, "piece": 550, "item": 550},
+    "serving_description": "1 regular cheeseburger"
+  },
+  {
+    "id": "fries",
+    "name": "french fries",
+    "aliases": ["fries", "chips"],
+    "unit_calories": {"serving": 365},
+    "serving_description": "1 medium serving"
+  },
+  {
+    "id": "salad",
+    "name": "green salad",
+    "aliases": ["salad", "mixed salad"],
+    "unit_calories": {"serving": 80, "bowl": 80},
+    "serving_description": "1 bowl without dressing"
+  },
+  {
+    "id": "salad_dressing",
+    "name": "salad with dressing",
+    "aliases": ["salad with dressing", "salad and dressing"],
+    "unit_calories": {"serving": 200, "bowl": 200},
+    "serving_description": "1 bowl with dressing"
+  },
+  {
+    "id": "milk_whole",
+    "name": "whole milk",
+    "aliases": ["milk"],
+    "unit_calories": {"serving": 150, "cup": 150},
+    "calories_per_100ml": 61,
+    "serving_description": "1 cup"
+  },
+  {
+    "id": "yogurt",
+    "name": "plain yogurt",
+    "aliases": ["yogurt", "greek yogurt"],
+    "unit_calories": {"serving": 150, "cup": 150},
+    "serving_description": "1 cup"
+  },
+  {
+    "id": "cheddar_cheese",
+    "name": "cheddar cheese",
+    "aliases": ["cheese"],
+    "unit_calories": {"serving": 113, "slice": 113},
+    "calories_per_100g": 403,
+    "serving_description": "1 oz"
+  },
+  {
+    "id": "peanut_butter",
+    "name": "peanut butter",
+    "aliases": ["pb"],
+    "unit_calories": {"serving": 190, "tbsp": 95},
+    "serving_description": "2 tbsp"
+  },
+  {
+    "id": "olive_oil",
+    "name": "olive oil",
+    "aliases": ["oil"],
+    "unit_calories": {"serving": 119, "tbsp": 119, "tsp": 40},
+    "serving_description": "1 tbsp"
+  },
+  {
+    "id": "butter",
+    "name": "butter",
+    "aliases": ["salted butter", "unsalted butter"],
+    "unit_calories": {"serving": 102, "tbsp": 102, "tsp": 34},
+    "serving_description": "1 tbsp"
+  },
+  {
+    "id": "soda",
+    "name": "soda",
+    "aliases": ["cola", "coke", "soft drink", "pop"],
+    "unit_calories": {"serving": 150, "can": 150},
+    "serving_description": "12 oz can"
+  },
+  {
+    "id": "coffee_black",
+    "name": "black coffee",
+    "aliases": ["coffee"],
+    "unit_calories": {"serving": 2, "cup": 2},
+    "serving_description": "1 cup"
+  },
+  {
+    "id": "latte",
+    "name": "latte",
+    "aliases": ["caffe latte", "coffee with milk"],
+    "unit_calories": {"serving": 190, "cup": 190},
+    "serving_description": "12 oz"
+  },
+  {
+    "id": "beer",
+    "name": "beer",
+    "aliases": ["lager", "ale"],
+    "unit_calories": {"serving": 150, "bottle": 150},
+    "serving_description": "12 oz"
+  },
+  {
+    "id": "wine",
+    "name": "wine",
+    "aliases": ["red wine", "white wine"],
+    "unit_calories": {"serving": 120, "glass": 120},
+    "serving_description": "5 oz"
+  },
+  {
+    "id": "ice_cream",
+    "name": "ice cream",
+    "aliases": ["icecream"],
+    "unit_calories": {"serving": 137, "cup": 274},
+    "serving_description": "1/2 cup"
+  },
+  {
+    "id": "chocolate_bar",
+    "name": "chocolate bar",
+    "aliases": ["chocolate", "candy bar"],
+    "unit_calories": {"serving": 235, "piece": 235, "item": 235},
+    "serving_description": "1.5 oz"
+  },
+  {
+    "id": "cookie",
+    "name": "cookie",
+    "aliases": ["cookies"],
+    "unit_calories": {"serving": 150, "piece": 150, "item": 150},
+    "serving_description": "1 medium cookie"
+  },
+  {
+    "id": "pancake",
+    "name": "pancake",
+    "aliases": ["pancakes"],
+    "unit_calories": {"serving": 90, "piece": 90, "item": 90},
+    "serving_description": "1 medium pancake"
+  },
+  {
+    "id": "waffle",
+    "name": "waffle",
+    "aliases": ["waffles"],
+    "unit_calories": {"serving": 218, "piece": 218, "item": 218},
+    "serving_description": "1 waffle"
+  },
+  {
+    "id": "taco",
+    "name": "taco",
+    "aliases": ["tacos"],
+    "unit_calories": {"serving": 170, "piece": 170, "item": 170},
+    "serving_description": "1 taco"
+  },
+  {
+    "id": "burrito",
+    "name": "burrito",
+    "aliases": ["bean burrito", "chicken burrito"],
+    "unit_calories": {"serving": 450, "piece": 450, "item": 450},
+    "serving_description": "1 regular burrito"
+  },
+  {
+    "id": "sushi_roll",
+    "name": "sushi roll",
+    "aliases": ["sushi", "maki roll"],
+    "unit_calories": {"serving": 300, "roll": 300},
+    "serving_description": "1 roll"
+  },
+  {
+    "id": "granola_bar",
+    "name": "granola bar",
+    "aliases": ["energy bar", "protein bar"],
+    "unit_calories": {"serving": 190, "piece": 190, "item": 190},
+    "serving_description": "1 bar"
+  },
+  {
+    "id": "almonds",
+    "name": "almonds",
+    "aliases": ["almond"],
+    "unit_calories": {"serving": 164},
+    "calories_per_100g": 579,
+    "serving_description": "1 oz"
+  },
+  {
+    "id": "baked_potato",
+    "name": "baked potato",
+    "aliases": ["potato"],
+    "unit_calories": {"serving": 160, "piece": 160, "item": 160},
+    "calories_per_100g": 93,
+    "serving_description": "1 medium potato"
+  },
+  {
+    "id": "sweet_potato",
+    "name": "baked sweet potato",
+    "aliases": ["sweet potato"],
+    "unit_calories": {"serving": 180, "piece": 180, "item": 180},
+    "calories_per_100g": 86,
+    "serving_description": "1 medium"
+  }
+]
