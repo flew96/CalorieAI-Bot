@@ -359,5 +359,172 @@
     "unit_calories": {"serving": 180, "piece": 180, "item": 180},
     "calories_per_100g": 86,
     "serving_description": "1 medium"
+  },
+  {
+    "id": "buckwheat_cooked",
+    "name": "cooked buckwheat",
+    "aliases": ["buckwheat", "buckwheat porridge"],
+    "unit_calories": {"serving": 155, "cup": 155},
+    "calories_per_100g": 110,
+    "serving_description": "1 cup cooked"
+  },
+  {
+    "id": "oat_flakes",
+    "name": "oat flakes",
+    "aliases": ["rolled oats", "oats"],
+    "unit_calories": {"serving": 150},
+    "calories_per_100g": 389,
+    "serving_description": "40 g dry"
+  },
+  {
+    "id": "cottage_cheese",
+    "name": "cottage cheese",
+    "aliases": ["curd", "tvorog"],
+    "unit_calories": {"serving": 100, "cup": 220},
+    "calories_per_100g": 98,
+    "serving_description": "100 g"
+  },
+  {
+    "id": "kefir",
+    "name": "kefir",
+    "aliases": ["kefir drink"],
+    "unit_calories": {"serving": 120, "cup": 120, "glass": 120},
+    "calories_per_100ml": 50,
+    "serving_description": "1 cup (240 ml)"
+  },
+  {
+    "id": "sour_cream",
+    "name": "sour cream",
+    "aliases": ["smetana"],
+    "unit_calories": {"serving": 60, "tbsp": 60},
+    "calories_per_100g": 200,
+    "serving_description": "2 tbsp"
+  },
+  {
+    "id": "greek_yogurt",
+    "name": "greek yogurt",
+    "aliases": ["greek yoghurt"],
+    "unit_calories": {"serving": 100, "cup": 200},
+    "calories_per_100g": 59,
+    "serving_description": "170 g"
+  },
+  {
+    "id": "mozzarella",
+    "name": "mozzarella",
+    "aliases": ["mozzarella cheese"],
+    "unit_calories": {"serving": 85, "slice": 85},
+    "calories_per_100g": 280,
+    "serving_description": "1 oz"
+  },
+  {
+    "id": "chicken_thigh",
+    "name": "cooked chicken thigh",
+    "aliases": ["chicken thigh", "grilled thigh"],
+    "unit_calories": {"serving": 180, "piece": 180},
+    "calories_per_100g": 209,
+    "serving_description": "3 oz cooked"
+  },
+  {
+    "id": "turkey_breast",
+    "name": "cooked turkey breast",
+    "aliases": ["turkey breast", "turkey"],
+    "unit_calories": {"serving": 135, "piece": 135},
+    "calories_per_100g": 135,
+    "serving_description": "3 oz cooked"
+  },
+  {
+    "id": "pork_chop",
+    "name": "pork chop",
+    "aliases": ["pork", "pork cutlet"],
+    "unit_calories": {"serving": 230, "piece": 230},
+    "calories_per_100g": 242,
+    "serving_description": "3 oz cooked"
+  },
+  {
+    "id": "tuna_canned",
+    "name": "canned tuna",
+    "aliases": ["tuna", "tuna in water"],
+    "unit_calories": {"serving": 120, "can": 120},
+    "calories_per_100g": 116,
+    "serving_description": "1 small can"
+  },
+  {
+    "id": "shrimp",
+    "name": "cooked shrimp",
+    "aliases": ["shrimp", "prawns"],
+    "unit_calories": {"serving": 100},
+    "calories_per_100g": 99,
+    "serving_description": "100 g"
+  },
+  {
+    "id": "tomato",
+    "name": "tomato",
+    "aliases": ["tomatoes"],
+    "unit_calories": {"serving": 22, "piece": 22, "item": 22},
+    "calories_per_100g": 18,
+    "serving_description": "1 medium tomato"
+  },
+  {
+    "id": "cucumber",
+    "name": "cucumber",
+    "aliases": ["cucumbers"],
+    "unit_calories": {"serving": 30, "piece": 30, "item": 30},
+    "calories_per_100g": 16,
+    "serving_description": "1 medium cucumber"
+  },
+  {
+    "id": "carrot",
+    "name": "carrot",
+    "aliases": ["carrots"],
+    "unit_calories": {"serving": 25, "piece": 25, "item": 25},
+    "calories_per_100g": 41,
+    "serving_description": "1 medium carrot"
+  },
+  {
+    "id": "broccoli",
+    "name": "broccoli",
+    "aliases": ["steamed broccoli"],
+    "unit_calories": {"serving": 55, "cup": 55},
+    "calories_per_100g": 35,
+    "serving_description": "1 cup"
+  },
+  {
+    "id": "potato_boiled",
+    "name": "boiled potato",
+    "aliases": ["boiled potatoes"],
+    "unit_calories": {"serving": 160, "piece": 160, "item": 160},
+    "calories_per_100g": 87,
+    "serving_description": "1 medium potato"
+  },
+  {
+    "id": "mashed_potato",
+    "name": "mashed potato",
+    "aliases": ["mashed potatoes"],
+    "unit_calories": {"serving": 210, "cup": 210},
+    "calories_per_100g": 90,
+    "serving_description": "1 cup"
+  },
+  {
+    "id": "rye_bread_slice",
+    "name": "rye bread",
+    "aliases": ["rye bread slice", "black bread"],
+    "unit_calories": {"serving": 70, "slice": 70, "piece": 70},
+    "serving_description": "1 slice"
+  },
+  {
+    "id": "dumplings",
+    "name": "dumplings",
+    "aliases": ["pelmeni", "dumpling"],
+    "unit_calories": {"serving": 300},
+    "calories_per_100g": 250,
+    "serving_description": "200 g"
+  },
+  {
+    "id": "borscht",
+    "name": "borscht",
+    "aliases": ["borscht soup", "borsch"],
+    "unit_calories": {"serving": 150, "bowl": 150},
+    "calories_per_100g": 60,
+    "serving_description": "1 bowl"
   }
 ]

@@ -1,9 +1,11 @@
 import os
 from dataclasses import dataclass
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+_ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
+load_dotenv(dotenv_path=_ENV_PATH)
 
 
 @dataclass(frozen=True)
@@ -15,10 +17,6 @@ class Config:
     ai_mode: str
     openai_api_key: str
     openai_model: str
-    gemini_api_key: str
-    gemini_model: str
-    anthropic_api_key: str
-    anthropic_model: str
 
 
 def _parse_bool(value: str) -> bool:
@@ -32,11 +30,14 @@ def _parse_bool(value: str) -> bool:
 
 def _parse_ai_mode(value: str) -> str:
     normalized = value.strip().lower()
-    aliases = {"anthropic": "claude"}
+    aliases = {
+        "chatgpt": "openai",
+        "gpt": "openai",
+    }
     normalized = aliases.get(normalized, normalized)
-    if normalized in {"local", "openai", "gemini", "claude"}:
+    if normalized in {"local", "openai"}:
         return normalized
-    raise RuntimeError("AI_MODE должен быть 'local', 'openai', 'gemini' или 'claude'.")
+    raise RuntimeError("AI_MODE должен быть 'local' или 'openai'.")
 
 
 def load_config() -> Config:
@@ -68,20 +69,8 @@ def load_config() -> Config:
     openai_api_key = os.getenv("OPENAI_API_KEY", "").strip()
     openai_model = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
 
-    gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    gemini_model = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview").strip()
-
-    anthropic_api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-    anthropic_model = os.getenv(
-        "ANTHROPIC_MODEL", "claude-sonnet-4-20250514"
-    ).strip()
-
     if ai_mode == "openai" and not openai_api_key:
         raise RuntimeError("AI_MODE=openai требует OPENAI_API_KEY.")
-    if ai_mode == "gemini" and not gemini_api_key:
-        raise RuntimeError("AI_MODE=gemini требует GEMINI_API_KEY.")
-    if ai_mode == "claude" and not anthropic_api_key:
-        raise RuntimeError("AI_MODE=claude требует ANTHROPIC_API_KEY.")
 
     return Config(
         telegram_token=token,
@@ -91,8 +80,4 @@ def load_config() -> Config:
         ai_mode=ai_mode,
         openai_api_key=openai_api_key,
         openai_model=openai_model,
-        gemini_api_key=gemini_api_key,
-        gemini_model=gemini_model,
-        anthropic_api_key=anthropic_api_key,
-        anthropic_model=anthropic_model,
     )
