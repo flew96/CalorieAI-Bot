@@ -1,6 +1,7 @@
 import json
 import logging
 import re
+import base64
 from pathlib import Path
 from dataclasses import dataclass
 from difflib import SequenceMatcher
@@ -547,6 +548,17 @@ def build_calorie_system_prompt() -> str:
     )
 
 
+def build_image_calorie_prompt(caption: str = "") -> str:
+    caption = (caption or "").strip()
+    caption_block = f"\nКомментарий пользователя: {caption}" if caption else ""
+    return (
+        "Оцени калорийность еды на фото. "
+        "Если есть несколько блюд, перечисли каждое отдельно. "
+        "Если уверенность низкая, добавь пункты в unclear."
+        f"{caption_block}"
+    )
+
+
 class BaseMatcher:
     def match(self, text: str) -> Tuple[FoodItem, float]:
         raise NotImplementedError
@@ -705,6 +717,82 @@ class OpenAICalorieEstimator:
 
         return self._build_result(payload)
 
+    def estimate_image(
+        self, image_bytes: bytes, mime_type: str = "image/jpeg", caption: str = ""
+    ) -> Optional[EstimateResult]:
+        self.last_error = None
+        raw = ""
+        image_base64 = base64.b64encode(image_bytes).decode("ascii")
+        data_url = f"data:{mime_type};base64,{image_base64}"
+        image_prompt = build_image_calorie_prompt(caption)
+
+        try:
+            response = self.client.responses.create(
+                model=self.model,
+                input=[
+                    {"role": "system", "content": self.system_prompt},
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "input_text", "text": image_prompt},
+                            {"type": "input_image", "image_url": data_url},
+                        ],
+                    },
+                ],
+                temperature=0,
+                max_output_tokens=700,
+                text={
+                    "format": {
+                        "type": "json_schema",
+                        "name": "calorie_estimate_from_image",
+                        "schema": LLM_CALORIE_SCHEMA,
+                        "strict": True,
+                    }
+                },
+            )
+            raw = extract_response_text(response).strip()
+        except Exception as exc:  # pragma: no cover - network errors
+            self.last_error = str(exc)
+            logger.warning("OpenAI image responses API failed: %s", exc)
+
+        if not raw:
+            try:
+                response = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=[
+                        {"role": "system", "content": self.system_prompt},
+                        {
+                            "role": "user",
+                            "content": [
+                                {"type": "text", "text": image_prompt},
+                                {"type": "image_url", "image_url": {"url": data_url}},
+                            ],
+                        },
+                    ],
+                    temperature=0,
+                    response_format={"type": "json_object"},
+                    max_tokens=700,
+                )
+                raw = (response.choices[0].message.content or "").strip()
+            except Exception as exc:  # pragma: no cover - network errors
+                extra = f" image fallback failed: {exc}"
+                self.last_error = f"{self.last_error or ''}{extra}".strip()
+                logger.warning("OpenAI image chat.completions failed: %s", exc)
+                return None
+
+        if not raw:
+            self.last_error = "empty_response"
+            logger.warning("OpenAI image endpoint returned empty response.")
+            return None
+
+        payload = extract_json_payload(raw)
+        if payload is None:
+            self.last_error = "invalid_json"
+            logger.warning("OpenAI image endpoint returned non-JSON: %s", raw)
+            return None
+
+        return self._build_result(payload)
+
     def _build_result(self, payload: dict) -> EstimateResult:
         items_raw = payload.get("items", [])
         unclear_raw = payload.get("unclear", [])
@@ -750,9 +838,8 @@ class OpenAICalorieEstimator:
                 if text:
                     assumptions.append(text)
 
-        total = parse_numeric(payload.get("total_calories"))
-        if total is None:
-            total = total_from_items
+        total_model = parse_numeric(payload.get("total_calories"))
+        total = total_model if total_model is not None else total_from_items
 
         if not lines:
             return EstimateResult(
@@ -766,9 +853,24 @@ class OpenAICalorieEstimator:
                 source="chatgpt",
             )
 
-        warning = None
+        warning_parts: List[str] = []
         if assumptions:
-            warning = "Допущения: " + "; ".join(assumptions)
+            warning_parts.append("Допущения: " + "; ".join(assumptions))
+
+        # If model returns zero/very different total but items are parsed, trust item sum.
+        if total_from_items > 0:
+            if total <= 0:
+                total = total_from_items
+                warning_parts.append(
+                    "Итог пересчитан по сумме позиций, так как общий total_calories был некорректен."
+                )
+            elif abs(total - total_from_items) / max(total_from_items, 1.0) > 0.35:
+                total = total_from_items
+                warning_parts.append(
+                    "Итог скорректирован по сумме позиций из-за большого расхождения с общим total_calories."
+                )
+
+        warning = "; ".join(warning_parts) if warning_parts else None
 
         return EstimateResult(
             total_calories=total,
@@ -863,33 +965,80 @@ class CalorieEstimator:
                 return result
             self.last_remote_error = getattr(self.remote_estimator, "last_error", None)
 
-        result = self._estimate_from_text(text)
         if self.remote_requested:
-            provider = "OpenAI"
-            warning = (
-                f"{provider} режим недоступен, использован локальный расчет. "
-                "Проверьте API ключ, модель и зависимости."
-            )
-            reason = None
-            if self.remote_estimator is None:
-                reason = self.remote_init_error
-            else:
+            reason = self.remote_init_error
+            if self.remote_estimator is not None:
                 reason = getattr(self.remote_estimator, "last_error", None)
             self.last_remote_error = reason
-            if reason:
-                warning = f"{warning} Причина: {reason}"
+            details = f" Причина: {reason}" if reason else ""
             return EstimateResult(
-                total_calories=result.total_calories,
-                lines=result.lines,
-                unclear=result.unclear,
-                error_message=result.error_message,
-                warning=warning,
+                total_calories=0,
+                lines=[],
+                unclear=[],
+                error_message=(
+                    "OpenAI режим не смог рассчитать калории. "
+                    "Локальный расчет отключен в этом режиме."
+                ),
+                warning=f"Проверьте ключ/модель OpenAI.{details}",
                 source="local",
             )
-        return result
+
+        return self._estimate_from_text(text)
 
     def estimate(self, text: str) -> str:
         return self.format_result(self.estimate_details(text))
+
+    def estimate_details_from_image(
+        self, image_bytes: bytes, mime_type: str = "image/jpeg", caption: str = ""
+    ) -> EstimateResult:
+        self.last_source = "local"
+        self.last_remote_error = None
+
+        if self.remote_estimator and hasattr(self.remote_estimator, "estimate_image"):
+            result = self.remote_estimator.estimate_image(
+                image_bytes=image_bytes, mime_type=mime_type, caption=caption
+            )
+            if result is not None:
+                self.last_source = result.source
+                return result
+            self.last_remote_error = getattr(self.remote_estimator, "last_error", None)
+            reason = self.last_remote_error or "unknown_error"
+            return EstimateResult(
+                total_calories=0,
+                lines=[],
+                unclear=[],
+                error_message=(
+                    "Не удалось обработать фото через OpenAI. "
+                    "Попробуйте еще раз или отправьте текстом."
+                ),
+                warning=f"Причина: {reason}",
+                source="local",
+            )
+
+        if self.remote_requested:
+            reason = self.remote_init_error or "remote_estimator_unavailable"
+            self.last_remote_error = reason
+            return EstimateResult(
+                total_calories=0,
+                lines=[],
+                unclear=[],
+                error_message=(
+                    "Режим OpenAI недоступен, поэтому фото не обработано."
+                ),
+                warning=f"Причина: {reason}",
+                source="local",
+            )
+
+        return EstimateResult(
+            total_calories=0,
+            lines=[],
+            unclear=[],
+            error_message=(
+                "Оценка по фото доступна только в режиме OpenAI. "
+                "Переключите режим: /mode openai"
+            ),
+            source="local",
+        )
 
     def format_result(self, result: EstimateResult) -> str:
         source_label = "ChatGPT" if result.source == "chatgpt" else "локальная модель"
@@ -898,8 +1047,8 @@ class CalorieEstimator:
                 return f"{result.error_message}\n{result.warning}\nИсточник: {source_label}"
             return result.error_message
 
-        lines = [f"Оценка всего: ~{round_calories(result.total_calories)} ккал"]
-        lines.extend([f"- {line}" for line in result.lines])
+        lines = [f"🍽 Оценка всего: ~{round_calories(result.total_calories)} ккал", "Состав:"]
+        lines.extend([f"• {line}" for line in result.lines])
 
         if result.unclear:
             lines.append(

@@ -19,6 +19,36 @@ from .estimator import CalorieEstimator, default_food_db_path, round_calories
 from .config import load_config
 
 
+WELCOME_TEXT = (
+    "Привет! Я CalorieAI.\n"
+    "Помогаю быстро оценить калории по тексту или фото.\n\n"
+    "Что можно отправлять:\n"
+    "• Текст: \"2 кусочка пиццы и маленький латте\"\n"
+    "• Фото блюда (работает в режиме OpenAI)\n\n"
+    "Базовые команды:\n"
+    "• /goal 2000 — цель на день\n"
+    "• /status — прогресс за сегодня\n"
+    "• /mode — выбор режима (local/openai)\n"
+    "• /help — как пользоваться\n"
+)
+
+ABOUT_TEXT = (
+    "CalorieAI — Telegram-бот для оценки калорий.\n"
+    "Режим local: локальный матчинг по базе продуктов.\n"
+    "Режим openai: ChatGPT считает калории сам (текст и фото).\n"
+    "Все значения являются оценкой и могут отличаться от фактических."
+)
+
+HELP_TEXT = (
+    "Как пользоваться:\n"
+    "1. Отправьте описание еды или фото блюда.\n"
+    "2. Получите расчет по позициям и общий итог.\n"
+    "3. Установите дневную цель: /goal 2000.\n"
+    "4. Проверяйте прогресс: /status.\n\n"
+    "Подсказка: если отправляете фото, используйте режим /mode openai."
+)
+
+
 def build_estimator(config, ai_mode: str) -> CalorieEstimator:
     return CalorieEstimator(
         db_path=default_food_db_path(),
@@ -38,6 +68,10 @@ def build_main_keyboard(ai_mode: str) -> InlineKeyboardMarkup:
     }
     mode_label = mode_labels.get(ai_mode, "⚡ Локальный")
     keyboard = [
+        [
+            InlineKeyboardButton("❓ Помощь", callback_data="help"),
+            InlineKeyboardButton("ℹ️ О боте", callback_data="about"),
+        ],
         [
             InlineKeyboardButton("📊 Статус", callback_data="status"),
             InlineKeyboardButton("🎯 Цель", callback_data="goal_help"),
@@ -77,19 +111,9 @@ async def safe_reply_text(message, text: str, reply_markup=None) -> None:
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     ai_mode = context.application.bot_data.get("ai_mode", "local")
-    message = (
-        "Привет! Я CalorieAI 🤖\n"
-        "Напишите, что вы съели, и я оценю калории. 🍽️\n"
-        "Пример: \"2 slices of pepperoni pizza and a small latte\".\n\n"
-        "Команды:\n"
-        "• /goal 2000 — установить дневную цель 🎯\n"
-        "• /goal — показать текущую цель\n"
-        "• /status — прогресс за сегодня 📊\n"
-        "• /reset — сбросить дневной счетчик 🔄\n"
-        "• /mode — выбрать режим ИИ 🧠\n\n"
-        "Быстрые кнопки ниже 👇"
+    await safe_reply_text(
+        update.message, WELCOME_TEXT, reply_markup=build_main_keyboard(ai_mode)
     )
-    await safe_reply_text(update.message, message, reply_markup=build_main_keyboard(ai_mode))
 
 
 def _ensure_user_state(context: ContextTypes.DEFAULT_TYPE) -> dict:
@@ -283,6 +307,20 @@ async def debug_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     await safe_reply_text(update.message, "\n".join(lines))
 
 
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not update.message:
+        return
+    ai_mode = context.application.bot_data.get("ai_mode", "local")
+    await safe_reply_text(update.message, HELP_TEXT, reply_markup=build_main_keyboard(ai_mode))
+
+
+async def about_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not update.message:
+        return
+    ai_mode = context.application.bot_data.get("ai_mode", "local")
+    await safe_reply_text(update.message, ABOUT_TEXT, reply_markup=build_main_keyboard(ai_mode))
+
+
 async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not update.message or not update.message.text:
         return
@@ -321,6 +359,82 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     )
 
 
+async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not update.message:
+        return
+
+    estimator: CalorieEstimator = context.application.bot_data["estimator"]
+    ai_mode = context.application.bot_data.get("ai_mode", "local")
+    caption = update.message.caption or ""
+    image_bytes = None
+    mime_type = "image/jpeg"
+
+    try:
+        await update.message.chat.send_action("typing")
+    except Exception:
+        pass
+
+    try:
+        if update.message.photo:
+            photo = update.message.photo[-1]
+            tg_file = await photo.get_file()
+            image_bytes = bytes(await tg_file.download_as_bytearray())
+            mime_type = "image/jpeg"
+        elif update.message.document and (update.message.document.mime_type or "").startswith("image/"):
+            tg_file = await update.message.document.get_file()
+            image_bytes = bytes(await tg_file.download_as_bytearray())
+            mime_type = update.message.document.mime_type or "image/jpeg"
+    except Exception as exc:
+        logging.warning("Image download failed: %s", exc)
+        await safe_reply_text(
+            update.message,
+            "Не удалось скачать изображение. Отправьте фото еще раз.",
+            reply_markup=build_main_keyboard(ai_mode),
+        )
+        return
+
+    if not image_bytes:
+        await safe_reply_text(
+            update.message,
+            "Я не получил изображение. Отправьте фото блюда.",
+            reply_markup=build_main_keyboard(ai_mode),
+        )
+        return
+
+    try:
+        result = await asyncio.wait_for(
+            asyncio.to_thread(
+                estimator.estimate_details_from_image,
+                image_bytes,
+                mime_type,
+                caption,
+            ),
+            timeout=90,
+        )
+    except asyncio.TimeoutError:
+        await safe_reply_text(
+            update.message,
+            "Обработка фото заняла слишком много времени. Попробуйте еще раз.",
+            reply_markup=build_main_keyboard(ai_mode),
+        )
+        return
+
+    response = estimator.format_result(result)
+    if result.has_matches:
+        data = _ensure_user_state(context)
+        _rollover_if_new_day(data)
+        data["daily_total"] += result.total_calories
+        progress = _format_progress(data)
+        if progress:
+            response = f"{response}\n{progress}"
+
+    await safe_reply_text(
+        update.message,
+        response,
+        reply_markup=build_main_keyboard(ai_mode),
+    )
+
+
 async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
     if not query:
@@ -350,6 +464,20 @@ async def handle_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await safe_reply_text(
             query.message,
             "Установите цель так: /goal 2000 🎯",
+            reply_markup=build_main_keyboard(ai_mode),
+        )
+    elif data == "help":
+        ai_mode = context.application.bot_data.get("ai_mode", "local")
+        await safe_reply_text(
+            query.message,
+            HELP_TEXT,
+            reply_markup=build_main_keyboard(ai_mode),
+        )
+    elif data == "about":
+        ai_mode = context.application.bot_data.get("ai_mode", "local")
+        await safe_reply_text(
+            query.message,
+            ABOUT_TEXT,
             reply_markup=build_main_keyboard(ai_mode),
         )
     elif data == "mode":
@@ -416,6 +544,10 @@ def build_app() -> Application:
     app.add_handler(CommandHandler("reset", reset_command))
     app.add_handler(CommandHandler("mode", mode_command))
     app.add_handler(CommandHandler("debug", debug_command))
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("about", about_command))
+    app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
+    app.add_handler(MessageHandler(filters.Document.IMAGE, handle_photo))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     app.add_handler(CallbackQueryHandler(handle_callback))
     app.add_error_handler(on_error)
