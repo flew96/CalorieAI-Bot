@@ -542,6 +542,9 @@ def build_calorie_system_prompt() -> str:
         "Если количество не указано — ставь null.\n"
         "Если единица не указана — ставь null.\n"
         f"Допустимые единицы: {units}.\n"
+        "Старайся использовать конкретные данные порции из входа (вес, объем, количество штук), "
+        "а не стандартные порции.\n"
+        "Если точной порции нет, оцени по реалистичному визуальному размеру и добавь это в assumptions.\n"
         "total_calories должен быть суммой калорий items.\n"
         "Если не уверен — добавь позицию в unclear.\n"
         "assumptions — список допущений на русском."
@@ -552,8 +555,12 @@ def build_image_calorie_prompt(caption: str = "") -> str:
     caption = (caption or "").strip()
     caption_block = f"\nКомментарий пользователя: {caption}" if caption else ""
     return (
-        "Оцени калорийность еды на фото. "
+        "Оцени калорийность еды на фото максимально точно. "
         "Если есть несколько блюд, перечисли каждое отдельно. "
+        "Сначала определи количество порций/кусочков визуально. "
+        "Если на упаковке или в кадре видны вес, объем, размер или пищевая ценность, используй эти данные в приоритете. "
+        "Если данных недостаточно, сделай реалистичную оценку по размеру порции и явно укажи допущение в assumptions. "
+        "Не используй стандартную порцию без необходимости. "
         "Если уверенность низкая, добавь пункты в unclear."
         f"{caption_block}"
     )
@@ -802,6 +809,7 @@ class OpenAICalorieEstimator:
         unclear: List[str] = []
         assumptions: List[str] = []
         total_from_items = 0.0
+        low_precision_items = 0
 
         if isinstance(items_raw, list):
             for entry in items_raw:
@@ -817,6 +825,8 @@ class OpenAICalorieEstimator:
                 unit_value = entry.get("unit")
                 unit_raw = str(unit_value).strip().lower() if unit_value else None
                 unit_norm = normalize_unit(unit_raw) if unit_raw else None
+                if quantity is None and not unit_norm and not unit_raw:
+                    low_precision_items += 1
                 line = format_llm_item_line(
                     name=name,
                     calories=calories,
@@ -869,6 +879,12 @@ class OpenAICalorieEstimator:
                 warning_parts.append(
                     "Итог скорректирован по сумме позиций из-за большого расхождения с общим total_calories."
                 )
+
+        if assumptions or unclear or low_precision_items > 0:
+            warning_parts.append(
+                "Для большей точности укажи вес/объем (например, 250 г, 330 мл), "
+                "количество штук и добавки/соусы в подписи к фото."
+            )
 
         warning = "; ".join(warning_parts) if warning_parts else None
 
