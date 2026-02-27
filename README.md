@@ -21,8 +21,9 @@
 
 **Установка**
 1. Создайте и активируйте виртуальное окружение.
-2. Установите зависимости: `pip install -r requirements.txt`
-3. Создайте `.env` по примеру из `.env.example` и заполните `TELEGRAM_BOT_TOKEN`.
+2. Установите базовые зависимости: `pip install -r requirements.txt`
+3. Если нужен полный локальный нейро‑режим (`sentence-transformers`), дополнительно установите: `pip install -r requirements.neural.txt`
+4. Создайте `.env` по примеру из `.env.example` и заполните `TELEGRAM_BOT_TOKEN`.
 
 **Запуск**
 - `python main.py`
@@ -42,7 +43,7 @@
 - Под ответами бота есть inline‑кнопки для быстрых действий.
 
 **Режимы ИИ**
-- Локальный (по умолчанию): `AI_MODE=local`, `USE_NEURAL=1`.
+- Локальный (по умолчанию): `AI_MODE=local`, `USE_NEURAL=1` (для полного нейро‑режима нужен `requirements.neural.txt`).
 - OpenAI (ChatGPT): установите `AI_MODE=openai`, добавьте `OPENAI_API_KEY`, при необходимости измените `OPENAI_MODEL` (по умолчанию `gpt-4o-mini`). В этом режиме ChatGPT сам оценивает калории (текст и фото), локальный fallback отключен.
 
 **Пример сообщения**
@@ -85,3 +86,4 @@
 
 Примечание для Railway:
 - Это worker-сервис (бот на long polling), HTTP-порт не требуется.
+- Для стабильного деплоя без долгой сборки рекомендуемый профиль: `AI_MODE=openai` и `USE_NEURAL=0`.
