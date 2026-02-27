@@ -29,6 +29,7 @@ WELCOME_TEXT = (
     "• /goal 2000 — цель на день\n"
     "• /status — прогресс за сегодня\n"
     "• /mode — выбор режима (local/openai)\n"
+    "• /ping — проверка, что бот в сети\n"
     "• /help — как пользоваться\n"
 )
 
@@ -45,7 +46,8 @@ HELP_TEXT = (
     "2. Получите расчет по позициям и общий итог.\n"
     "3. Установите дневную цель: /goal 2000.\n"
     "4. Проверяйте прогресс: /status.\n\n"
-    "Подсказка: если отправляете фото, используйте режим /mode openai."
+    "Подсказка: если отправляете фото, используйте режим /mode openai.\n"
+    "Техническая проверка: /ping."
 )
 
 
@@ -321,6 +323,17 @@ async def about_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     await safe_reply_text(update.message, ABOUT_TEXT, reply_markup=build_main_keyboard(ai_mode))
 
 
+async def ping_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not update.message:
+        return
+    ai_mode = context.application.bot_data.get("ai_mode", "local")
+    await safe_reply_text(
+        update.message,
+        f"Бот в сети. Режим: {ai_mode}.",
+        reply_markup=build_main_keyboard(ai_mode),
+    )
+
+
 async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not update.message or not update.message.text:
         return
@@ -546,6 +559,7 @@ def build_app() -> Application:
     app.add_handler(CommandHandler("debug", debug_command))
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CommandHandler("about", about_command))
+    app.add_handler(CommandHandler("ping", ping_command))
     app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
     app.add_handler(MessageHandler(filters.Document.IMAGE, handle_photo))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
@@ -567,7 +581,10 @@ def main() -> None:
         asyncio.set_event_loop(asyncio.new_event_loop())
 
     app = build_app()
-    logging.info("CalorieAI Bot is starting...")
+    config = app.bot_data["config"]
+    ai_mode = app.bot_data.get("ai_mode", "local")
+    active_model = config.openai_model if ai_mode == "openai" else config.model_name
+    logging.info("CalorieAI Bot is starting... mode=%s model=%s", ai_mode, active_model)
     app.run_polling()
 
 

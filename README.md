@@ -34,6 +34,7 @@
 - `/reset` — сбросить дневной счетчик
 - `/mode` — переключить режим ИИ
 - `/debug` — диагностика режима ИИ и API
+- `/ping` — проверить, что бот в сети
 - `/help` — короткая инструкция
 - `/about` — информация о боте
 
@@ -67,3 +68,20 @@
 - `calorieai_bot/estimator.py` — парсер и расчет калорий
 - `calorieai_bot/config.py` — загрузка конфигурации
 - `calorieai_bot/data/food_db.json` — база продуктов
+
+**Деплой в Railway**
+1. Загрузите проект в GitHub.
+2. В Railway создайте новый сервис из этого репозитория.
+3. Railway подхватит `railway.json` и запустит сервис командой `python main.py`.
+4. В разделе Variables добавьте:
+- `TELEGRAM_BOT_TOKEN` — токен бота.
+- `AI_MODE` — `local` или `openai`.
+- `OPENAI_API_KEY` — обязателен для `AI_MODE=openai`.
+- `OPENAI_MODEL` — например `gpt-4o-mini`.
+- `MODEL_NAME` — например `sentence-transformers/all-MiniLM-L6-v2`.
+- `SIMILARITY_THRESHOLD` — например `0.45`.
+- `USE_NEURAL` — `1` или `0`.
+5. Сделайте Deploy и проверьте командой `/ping` в Telegram.
+
+Примечание для Railway:
+- Это worker-сервис (бот на long polling), HTTP-порт не требуется.
