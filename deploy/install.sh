@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Установка и обновление CalorieAI-Bot на сервере Ubuntu/Debian.
 #
-# Первая установка (спросит токены):
-#   curl -fsSL https://raw.githubusercontent.com/flew96/CalorieAI-Bot/main/deploy/install.sh | sudo bash
+# Первая установка (спросит токены), от root:
+#   curl -fsSL https://raw.githubusercontent.com/flew96/CalorieAI-Bot/main/deploy/install.sh -o install.sh
+#   bash install.sh
 #
-# Обновление до свежей версии из main — та же команда: настройки и дневники сохраняются.
+# Обновление до свежей версии из main — те же команды: настройки и дневники сохраняются.
 #
 # Что делает скрипт:
 #   - ставит git, python3, venv;
@@ -33,15 +34,19 @@ die() {
 
 # Читает ответ с терминала даже при запуске через `curl ... | bash`.
 ask() {
-    local prompt="$1" secret="${2:-}" answer=""
-    [ -r /dev/tty ] || die "Нет терминала для ввода. Передайте TELEGRAM_BOT_TOKEN и OPENAI_API_KEY через переменные окружения."
-    if [ -n "$secret" ]; then
-        read -r -s -p "$prompt" answer </dev/tty
-        echo >/dev/tty
-    else
-        read -r -p "$prompt" answer </dev/tty
+    local prompt="$1" secret="${2:-}" answer="" tty=/dev/stdin
+    if [ ! -t 0 ]; then
+        [ -r /dev/tty ] || die "Нет терминала для ввода. Запустите так: bash install.sh"
+        tty=/dev/tty
     fi
-    printf '%s' "$answer"
+    if [ -n "$secret" ]; then
+        read -r -s -p "$prompt" answer <"$tty"
+        echo >&2
+    else
+        read -r -p "$prompt" answer <"$tty"
+    fi
+    # убираем случайные пробелы/переводы строк при вставке
+    printf '%s' "$answer" | tr -d '[:space:]'
 }
 
 [ "$(id -u)" -eq 0 ] || die "Запустите от root: sudo bash install.sh"
@@ -50,8 +55,10 @@ command -v apt-get >/dev/null || die "Скрипт рассчитан на Ubunt
 # ---------------------------------------------------------------- пакеты
 log "Устанавливаю системные пакеты"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq git curl ca-certificates python3 python3-venv >/dev/null
+# На свежем сервере apt может быть занят автообновлениями — ждём до 10 минут.
+APT_OPTS=(-o DPkg::Lock::Timeout=600)
+apt-get "${APT_OPTS[@]}" update -qq
+apt-get "${APT_OPTS[@]}" install -y -qq git curl ca-certificates python3 python3-venv >/dev/null
 
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' ||
     die "Нужен Python 3.10+, а в системе $(python3 -V). Используйте Ubuntu 24.04/26.04 или Debian 12+."
@@ -206,7 +213,7 @@ cat <<EOF
   systemctl status $SERVICE    — статус
   nano $ENV_FILE  — настройки (после правки — restart)
 
-Обновление до свежей версии — запустите этот скрипт ещё раз.
+Обновление до свежей версии — скачайте и запустите install.sh ещё раз.
 Если бот ещё запущен на Railway — остановите его там: один токен
 не может работать в двух местах одновременно.
 EOF

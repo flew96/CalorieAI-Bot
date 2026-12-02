@@ -76,10 +76,14 @@ python main.py
 
 Подойдёт любой VPS на Ubuntu 24.04/26.04 или Debian 12+ (1 ядро, 1 ГБ RAM, 10 ГБ диска уже хватит). Сервер должен стоять **вне России**: OpenAI не обслуживает запросы из РФ.
 
-Подключитесь к серверу по SSH и выполните:
+Подключитесь к серверу по SSH под root и выполните две команды:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/flew96/CalorieAI-Bot/main/deploy/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/flew96/CalorieAI-Bot/main/deploy/install.sh -o install.sh
+```
+
+```bash
+bash install.sh
 ```
 
 Скрипт спросит токен бота, ключ OpenAI и ваш Telegram ID, проверит их и запустит бота как systemd-сервис с автоперезапуском. Где что лежит:
@@ -88,7 +92,7 @@ curl -fsSL https://raw.githubusercontent.com/flew96/CalorieAI-Bot/main/deploy/in
 - настройки: `/etc/calorieai-bot/bot.env`;
 - дневники пользователей: `/var/lib/calorieai-bot`.
 
-Обновить бота до свежей версии из `main` можно той же командой: настройки и данные сохранятся.
+Обновить бота до свежей версии из `main` можно теми же двумя командами: настройки и данные сохранятся.
 
 ```bash
 journalctl -u calorieai-bot -f
