@@ -16,7 +16,6 @@ logger = logging.getLogger(__name__)
 MODE_TITLES = {
     "local": "⚡ Локальная база",
     "openai": "🧠 OpenAI",
-    "claude": "✳️ Claude",
 }
 
 AI_UNAVAILABLE = "ИИ сейчас недоступен, попробуйте ещё раз через минуту."
@@ -84,7 +83,7 @@ class CalorieService:
         image_mode = self.image_mode(mode)
         if image_mode is None:
             return EstimateResult.failure(
-                "Распознавание фото работает только с ИИ (OpenAI или Claude), а ключи API не настроены. "
+                "Распознавание фото работает только с ИИ (OpenAI), а OPENAI_API_KEY не задан. "
                 "Опишите блюдо текстом — посчитаю по локальной базе."
             )
         try:

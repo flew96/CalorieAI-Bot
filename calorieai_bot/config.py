@@ -12,15 +12,14 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(dotenv_path=PROJECT_ROOT / ".env")
 
-AI_MODES = ("local", "openai", "claude")
+AI_MODES = ("local", "openai")
 MODE_ALIASES = {
     "chatgpt": "openai",
     "gpt": "openai",
-    "anthropic": "claude",
 }
 
-DEFAULT_OPENAI_MODEL = "gpt-5.4-mini"
-DEFAULT_CLAUDE_MODEL = "claude-opus-5-5"
+# GPT-6.1 Terra — баланс точности и цены; дешевле — gpt-6-luna.
+DEFAULT_OPENAI_MODEL = "gpt-6.1-terra"
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
@@ -30,8 +29,6 @@ class Config:
     ai_mode: str
     openai_api_key: str = ""
     openai_model: str = DEFAULT_OPENAI_MODEL
-    anthropic_api_key: str = ""
-    anthropic_model: str = DEFAULT_CLAUDE_MODEL
     model_name: str = DEFAULT_EMBEDDING_MODEL
     similarity_threshold: float = 0.45
     use_neural: bool = False
@@ -47,14 +44,11 @@ class Config:
         modes = ["local"]
         if self.openai_api_key:
             modes.append("openai")
-        if self.anthropic_api_key:
-            modes.append("claude")
         return modes
 
     def model_for(self, mode: str) -> str:
         return {
             "openai": self.openai_model,
-            "claude": self.anthropic_model,
         }.get(mode, self.model_name if self.use_neural else "fuzzy")
 
 
@@ -72,20 +66,16 @@ def normalize_mode(value: str) -> str:
     return MODE_ALIASES.get(normalized, normalized)
 
 
-def _resolve_ai_mode(raw: str, openai_key: str, anthropic_key: str) -> str:
+def _resolve_ai_mode(raw: str, openai_key: str) -> str:
     mode = normalize_mode(raw or "auto")
     if mode == "auto":
-        if anthropic_key:
-            return "claude"
         if openai_key:
             return "openai"
         return "local"
     if mode not in AI_MODES:
-        raise RuntimeError("AI_MODE должен быть одним из: auto, local, openai, claude.")
+        raise RuntimeError("AI_MODE должен быть одним из: auto, local, openai.")
     if mode == "openai" and not openai_key:
         raise RuntimeError("AI_MODE=openai требует OPENAI_API_KEY.")
-    if mode == "claude" and not anthropic_key:
-        raise RuntimeError("AI_MODE=claude требует ANTHROPIC_API_KEY.")
     return mode
 
 
@@ -108,7 +98,6 @@ def load_config() -> Config:
         raise RuntimeError("Не указан TELEGRAM_BOT_TOKEN. Добавьте его в окружение или .env файл.")
 
     openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-    anthropic_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
 
     threshold_raw = os.getenv("SIMILARITY_THRESHOLD", "0.45").strip()
     try:
@@ -128,11 +117,9 @@ def load_config() -> Config:
 
     return Config(
         telegram_token=token,
-        ai_mode=_resolve_ai_mode(os.getenv("AI_MODE", "auto"), openai_key, anthropic_key),
+        ai_mode=_resolve_ai_mode(os.getenv("AI_MODE", "auto"), openai_key),
         openai_api_key=openai_key,
         openai_model=os.getenv("OPENAI_MODEL", "").strip() or DEFAULT_OPENAI_MODEL,
-        anthropic_api_key=anthropic_key,
-        anthropic_model=os.getenv("ANTHROPIC_MODEL", "").strip() or DEFAULT_CLAUDE_MODEL,
         model_name=os.getenv("MODEL_NAME", "").strip() or DEFAULT_EMBEDDING_MODEL,
         similarity_threshold=threshold,
         use_neural=parse_bool(os.getenv("USE_NEURAL", "0"), "USE_NEURAL"),

@@ -37,12 +37,12 @@ def run(coro):
 
 
 def test_mode_resolution():
-    service = make_service({"claude": FakeProvider("claude")}, ai_mode="claude")
-    assert service.modes == ["local", "claude"]
-    assert service.resolve_mode(None) == "claude"
-    assert service.resolve_mode("openai") == "claude"
+    service = make_service({"openai": FakeProvider("openai")}, ai_mode="openai")
+    assert service.modes == ["local", "openai"]
+    assert service.resolve_mode(None) == "openai"
+    assert service.resolve_mode("claude") == "openai"  # устаревший режим из сохранённых данных
     assert service.resolve_mode("local") == "local"
-    assert service.image_mode("local") == "claude"
+    assert service.image_mode("local") == "openai"
 
 
 def test_provider_used_for_text():
@@ -53,22 +53,22 @@ def test_provider_used_for_text():
 
 
 def test_falls_back_to_local_on_error():
-    service = make_service({"claude": FakeProvider("claude", fail=True)})
-    result = run(service.estimate_text("банан", "claude"))
+    service = make_service({"openai": FakeProvider("openai", fail=True)})
+    result = run(service.estimate_text("банан", "openai"))
     assert result.source == "local" and result.has_items and result.notice
-    assert "claude" in service.last_errors
+    assert "openai" in service.last_errors
 
 
 def test_failure_when_nothing_works():
-    service = make_service({"claude": FakeProvider("claude", fail=True)})
-    result = run(service.estimate_text("асфальт", "claude"))
+    service = make_service({"openai": FakeProvider("openai", fail=True)})
+    result = run(service.estimate_text("асфальт", "openai"))
     assert not result.has_items
 
 
 def test_photo_without_providers():
     service = make_service({})
     result = run(service.estimate_image(b"x", "image/jpeg", "", None))
-    assert not result.has_items and "ключи API" in result.error
+    assert not result.has_items and "OPENAI_API_KEY" in result.error
 
 
 def test_photo_in_local_mode_uses_ai():

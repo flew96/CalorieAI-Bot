@@ -14,7 +14,7 @@ def test_parse_payload_sums_items_and_macros():
         "unclear": ["что-то"],
         "assumptions": ["a", "b", "c", "d"],
     }
-    result = parse_payload(payload, "claude", "m")
+    result = parse_payload(payload, "openai", "m")
     assert result.has_items
     assert result.total_calories == 720
     assert result.macros == (32, 26, 82)
@@ -46,3 +46,13 @@ def test_schema_is_strict():
     item = CALORIE_SCHEMA["properties"]["items"]["items"]
     assert set(item["required"]) == set(item["properties"])
     assert item["additionalProperties"] is False
+
+
+@pytest.mark.parametrize(
+    ("model", "reasoning"),
+    [("gpt-6.1-terra", True), ("gpt-6-luna", True), ("gpt-5.4-mini", True), ("o4-mini", True), ("gpt-4o-mini", False)],
+)
+def test_reasoning_detection(model, reasoning):
+    from calorieai_bot.llm import OpenAIProvider
+
+    assert OpenAIProvider("sk-test", model)._use_reasoning is reasoning

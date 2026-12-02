@@ -1,7 +1,7 @@
-"""Оценка калорий через LLM-провайдеров (OpenAI и Claude).
+"""Оценка калорий через OpenAI.
 
-Оба провайдера используют структурированный вывод (JSON Schema), поэтому
-ответ модели всегда парсится в один и тот же формат.
+Модель отвечает структурированным выводом (JSON Schema), поэтому ответ
+всегда парсится в один и тот же формат.
 """
 
 from __future__ import annotations
@@ -190,8 +190,9 @@ class OpenAIProvider:
 
         self.client = AsyncOpenAI(api_key=api_key, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=2)
         self.model = model
-        # Reasoning-модели (gpt-5*, o*) принимают reasoning.effort; low — быстро и дёшево.
-        self._use_reasoning = model.startswith(("gpt-5", "o"))
+        # Современные модели (gpt-5*, gpt-6*, o*) — reasoning; low даёт быстрый и дешёвый ответ,
+        # для подсчёта калорий глубокие рассуждения не нужны. gpt-4* reasoning не поддерживают.
+        self._use_reasoning = not model.startswith(("gpt-4", "gpt-3"))
 
     async def _request(self, content: Any) -> EstimateResult:
         import openai
@@ -246,90 +247,6 @@ class OpenAIProvider:
         )
 
 
-# --------------------------------------------------------------------------- #
-# Claude (Anthropic)
-# --------------------------------------------------------------------------- #
-
-# Модели, для которых доступен серверный fallback при отказе (stop_reason=refusal).
-_CLAUDE_FALLBACK_MODELS = {
-    "claude-opus-5-5",
-    "claude-opus-5",
-    "claude-sonnet-5-5",
-    "claude-fable-5-1",
-    "claude-fable-5-2",
-}
-_CLAUDE_FALLBACK_BETA = "server-side-fallback-2026-07-01"
-
-
-class ClaudeProvider:
-    mode = "claude"
-
-    def __init__(self, api_key: str, model: str) -> None:
-        from anthropic import AsyncAnthropic
-
-        self.client = AsyncAnthropic(api_key=api_key, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=2)
-        self.model = model
-
-    def _supports_effort(self) -> bool:
-        # effort есть у всех актуальных моделей; нет у Haiku 4.5 / Sonnet 4.5 и старше.
-        return not any(tag in self.model for tag in ("-4-5", "-4-1", "-4-0", "-3-"))
-
-    async def _request(self, content: list[dict[str, Any]]) -> EstimateResult:
-        import anthropic
-
-        output_config: dict[str, Any] = {"format": {"type": "json_schema", "schema": CALORIE_SCHEMA}}
-        if self._supports_effort():
-            # Подсчёт калорий не требует глубоких рассуждений — low даёт быстрый ответ.
-            output_config["effort"] = "low"
-
-        kwargs: dict[str, Any] = {
-            "model": self.model,
-            "max_tokens": 8000,
-            "system": SYSTEM_PROMPT,
-            "messages": [{"role": "user", "content": content}],
-            "output_config": output_config,
-        }
-
-        try:
-            if self.model in _CLAUDE_FALLBACK_MODELS:
-                response = await self.client.beta.messages.create(
-                    betas=[_CLAUDE_FALLBACK_BETA], fallbacks="default", **kwargs
-                )
-            else:
-                response = await self.client.messages.create(**kwargs)
-        except anthropic.APIStatusError as exc:
-            raise ProviderError(f"{type(exc).__name__} ({exc.status_code}): {exc.message}") from exc
-        except anthropic.APIConnectionError as exc:
-            raise ProviderError(f"{type(exc).__name__}: {exc}") from exc
-
-        if response.stop_reason == "refusal":
-            raise ProviderError("refusal")
-        if response.stop_reason == "max_tokens":
-            raise ProviderError("max_tokens")
-
-        text = "".join(block.text for block in response.content if block.type == "text")
-        return parse_payload(parse_json_text(text), self.mode, response.model or self.model)
-
-    async def estimate_text(self, text: str) -> EstimateResult:
-        return await self._request([{"type": "text", "text": build_text_prompt(text)}])
-
-    async def estimate_image(self, image: bytes, mime_type: str, caption: str = "") -> EstimateResult:
-        mime_type = _check_image(image, mime_type)
-        return await self._request(
-            [
-                {
-                    "type": "image",
-                    "source": {
-                        "type": "base64",
-                        "media_type": mime_type,
-                        "data": base64.standard_b64encode(image).decode("ascii"),
-                    },
-                },
-                {"type": "text", "text": build_image_prompt(caption)},
-            ]
-        )
-
-
 def build_providers(config: Any) -> dict[str, LLMProvider]:
     providers: dict[str, LLMProvider] = {}
     if config.openai_api_key:
@@ -337,9 +254,4 @@ def build_providers(config: Any) -> dict[str, LLMProvider]:
             providers["openai"] = OpenAIProvider(config.openai_api_key, config.openai_model)
         except Exception as exc:  # pragma: no cover - зависит от окружения
             logger.error("Не удалось инициализировать OpenAI: %s", exc)
-    if config.anthropic_api_key:
-        try:
-            providers["claude"] = ClaudeProvider(config.anthropic_api_key, config.anthropic_model)
-        except Exception as exc:  # pragma: no cover - зависит от окружения
-            logger.error("Не удалось инициализировать Claude: %s", exc)
     return providers

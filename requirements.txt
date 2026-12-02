@@ -1,6 +1,5 @@
 python-telegram-bot==22.8
 python-dotenv==1.2.4
 openai==3.62.2
-anthropic==2.16.0
 rapidfuzz==3.14.7
 tzdata==2026.6

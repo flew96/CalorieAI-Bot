@@ -289,10 +289,10 @@ async def mode_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
 
 def mode_text(service: CalorieService) -> str:
     text = "<b>Выберите модель</b>\n\n⚡ Локальная база — мгновенно и бесплатно, но только типовые продукты."
-    if "openai" in service.modes or "claude" in service.modes:
-        text += "\n🧠/✳️ ИИ — понимает любые блюда и фото, считает БЖУ."
+    if "openai" in service.modes:
+        text += "\n🧠 OpenAI — понимает любые блюда и фото, считает БЖУ."
     else:
-        text += "\n\nДобавьте OPENAI_API_KEY или ANTHROPIC_API_KEY, чтобы включить ИИ и распознавание фото."
+        text += "\n\nДобавьте OPENAI_API_KEY, чтобы включить ИИ и распознавание фото."
     return text
 
 
@@ -309,7 +309,6 @@ async def debug_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         f"Ваш режим: {current_mode(context)}",
         f"Доступные режимы: {', '.join(service.modes)}",
         f"OpenAI: {escape(config.openai_model) if config.openai_api_key else 'ключ не задан'}",
-        f"Claude: {escape(config.anthropic_model) if config.anthropic_api_key else 'ключ не задан'}",
         f"Локальный матчер: {escape(service.local.matcher_name)}",
         f"Часовой пояс: {config.timezone}",
     ]

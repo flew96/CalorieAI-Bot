@@ -9,7 +9,7 @@ NOW = datetime(2026, 12, 2, 13, 5)
 
 def result(cal=500, macros=True):
     extra = {"protein": 20, "fat": 10, "carbs": 60} if macros else {}
-    return EstimateResult(items=[FoodEntry(name="плов <b>", calories=cal, amount="300 г", **extra)], source="claude")
+    return EstimateResult(items=[FoodEntry(name="плов <b>", calories=cal, amount="300 г", **extra)], source="openai")
 
 
 def test_add_remove_and_totals():

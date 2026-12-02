@@ -7,7 +7,7 @@
 Формат:
     {
         "goal": 2000 | None,
-        "mode": "claude" | None,
+        "mode": "openai" | None,
         "next_id": 7,
         "days": {"2026-12-02": [ {id, time, title, calories, protein, fat, carbs}, ... ]},
     }

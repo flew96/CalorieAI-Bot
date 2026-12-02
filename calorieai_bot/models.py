@@ -7,7 +7,6 @@ from dataclasses import dataclass, field
 SOURCE_LABELS = {
     "local": "локальная база",
     "openai": "OpenAI",
-    "claude": "Claude",
 }
 
 

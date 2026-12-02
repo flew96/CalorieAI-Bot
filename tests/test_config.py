@@ -8,9 +8,7 @@ def env(monkeypatch):
     for key in [
         "AI_MODE",
         "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
         "OPENAI_MODEL",
-        "ANTHROPIC_MODEL",
         "TIMEZONE",
         "ADMIN_IDS",
         "USE_NEURAL",
@@ -21,15 +19,20 @@ def env(monkeypatch):
     return monkeypatch
 
 
-def test_auto_mode_prefers_claude(env):
+def test_auto_mode(env):
     assert cfg.load_config().ai_mode == "local"
     env.setenv("OPENAI_API_KEY", "sk")
-    assert cfg.load_config().ai_mode == "openai"
-    env.setenv("ANTHROPIC_API_KEY", "sk-ant")
     c = cfg.load_config()
-    assert c.ai_mode == "claude"
-    assert c.anthropic_model == cfg.DEFAULT_CLAUDE_MODEL
-    assert c.openai_model == cfg.DEFAULT_OPENAI_MODEL
+    assert c.ai_mode == "openai"
+    assert c.openai_model == "gpt-6.1-terra"
+    env.setenv("OPENAI_MODEL", "gpt-6-luna")
+    assert cfg.load_config().openai_model == "gpt-6-luna"
+
+
+def test_claude_mode_removed(env):
+    env.setenv("AI_MODE", "claude")
+    with pytest.raises(RuntimeError):
+        cfg.load_config()
 
 
 def test_explicit_mode_requires_key(env):
