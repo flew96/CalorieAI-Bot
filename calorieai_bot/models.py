@@ -4,11 +4,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-SOURCE_LABELS = {
-    "local": "локальная база",
-    "openai": "OpenAI",
-}
-
 
 @dataclass(frozen=True)
 class FoodEntry:
@@ -52,10 +47,6 @@ class EstimateResult:
             sum(item.fat for item in self.items),  # type: ignore[misc]
             sum(item.carbs for item in self.items),  # type: ignore[misc]
         )
-
-    @property
-    def source_label(self) -> str:
-        return SOURCE_LABELS.get(self.source, self.source)
 
     @classmethod
     def failure(cls, message: str, source: str = "local", unclear: list[str] | None = None) -> EstimateResult:

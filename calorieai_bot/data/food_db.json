@@ -15,8 +15,7 @@
       "piece": 95,
       "item": 95
     },
-    "calories_per_100g": 52,
-    "serving_description": "1 medium apple"
+    "calories_per_100g": 52
   },
   {
     "id": "banana",
@@ -32,8 +31,7 @@
       "piece": 105,
       "item": 105
     },
-    "calories_per_100g": 89,
-    "serving_description": "1 medium banana"
+    "calories_per_100g": 89
   },
   {
     "id": "orange",
@@ -49,8 +47,7 @@
       "piece": 62,
       "item": 62
     },
-    "calories_per_100g": 47,
-    "serving_description": "1 medium orange"
+    "calories_per_100g": 47
   },
   {
     "id": "grapes",
@@ -65,8 +62,7 @@
       "serving": 104,
       "cup": 104
     },
-    "calories_per_100g": 69,
-    "serving_description": "1 cup grapes"
+    "calories_per_100g": 69
   },
   {
     "id": "strawberries",
@@ -80,8 +76,7 @@
       "serving": 49,
       "cup": 49
     },
-    "calories_per_100g": 32,
-    "serving_description": "1 cup strawberries"
+    "calories_per_100g": 32
   },
   {
     "id": "blueberries",
@@ -96,8 +91,7 @@
       "serving": 84,
       "cup": 84
     },
-    "calories_per_100g": 57,
-    "serving_description": "1 cup blueberries"
+    "calories_per_100g": 57
   },
   {
     "id": "avocado",
@@ -112,8 +106,7 @@
       "piece": 240,
       "item": 240
     },
-    "calories_per_100g": 160,
-    "serving_description": "1 medium avocado"
+    "calories_per_100g": 160
   },
   {
     "id": "bread_slice",
@@ -131,8 +124,7 @@
       "serving": 80,
       "slice": 80,
       "piece": 80
-    },
-    "serving_description": "1 slice"
+    }
   },
   {
     "id": "bagel",
@@ -147,8 +139,7 @@
       "serving": 245,
       "piece": 245,
       "item": 245
-    },
-    "serving_description": "1 medium bagel"
+    }
   },
   {
     "id": "rice_cooked",
@@ -166,8 +157,7 @@
       "serving": 205,
       "cup": 205
     },
-    "calories_per_100g": 130,
-    "serving_description": "1 cup cooked"
+    "calories_per_100g": 130
   },
   {
     "id": "pasta_cooked",
@@ -186,8 +176,7 @@
       "serving": 200,
       "cup": 200
     },
-    "calories_per_100g": 131,
-    "serving_description": "1 cup cooked"
+    "calories_per_100g": 131
   },
   {
     "id": "oatmeal_cooked",
@@ -203,8 +192,7 @@
       "serving": 150,
       "cup": 150
     },
-    "calories_per_100g": 68,
-    "serving_description": "1 cup cooked"
+    "calories_per_100g": 68
   },
   {
     "id": "cereal",
@@ -218,8 +206,7 @@
     "unit_calories": {
       "serving": 120,
       "cup": 120
-    },
-    "serving_description": "1 cup"
+    }
   },
   {
     "id": "chicken_breast",
@@ -237,8 +224,7 @@
       "serving": 140,
       "piece": 140
     },
-    "calories_per_100g": 165,
-    "serving_description": "3 oz cooked"
+    "calories_per_100g": 165
   },
   {
     "id": "steak",
@@ -254,8 +240,7 @@
       "serving": 180,
       "piece": 180
     },
-    "calories_per_100g": 250,
-    "serving_description": "3 oz cooked"
+    "calories_per_100g": 250
   },
   {
     "id": "salmon",
@@ -270,8 +255,7 @@
       "serving": 175,
       "piece": 175
     },
-    "calories_per_100g": 208,
-    "serving_description": "3 oz cooked"
+    "calories_per_100g": 208
   },
   {
     "id": "egg",
@@ -288,8 +272,7 @@
       "serving": 72,
       "piece": 72,
       "item": 72
-    },
-    "serving_description": "1 large egg"
+    }
   },
   {
     "id": "bacon",
@@ -304,8 +287,7 @@
       "serving": 43,
       "slice": 43,
       "piece": 43
-    },
-    "serving_description": "1 slice"
+    }
   },
   {
     "id": "sausage",
@@ -321,8 +303,7 @@
       "serving": 130,
       "piece": 130,
       "item": 130
-    },
-    "serving_description": "1 link"
+    }
   },
   {
     "id": "pizza_cheese_slice",
@@ -339,8 +320,7 @@
       "serving": 285,
       "slice": 285,
       "piece": 285
-    },
-    "serving_description": "1 slice"
+    }
   },
   {
     "id": "pizza_pepperoni_slice",
@@ -356,8 +336,7 @@
       "serving": 300,
       "slice": 300,
       "piece": 300
-    },
-    "serving_description": "1 slice"
+    }
   },
   {
     "id": "burger",
@@ -373,8 +352,7 @@
       "serving": 500,
       "piece": 500,
       "item": 500
-    },
-    "serving_description": "1 regular burger"
+    }
   },
   {
     "id": "cheeseburger",
@@ -388,8 +366,7 @@
       "serving": 550,
       "piece": 550,
       "item": 550
-    },
-    "serving_description": "1 regular cheeseburger"
+    }
   },
   {
     "id": "fries",
@@ -404,8 +381,7 @@
     ],
     "unit_calories": {
       "serving": 365
-    },
-    "serving_description": "1 medium serving"
+    }
   },
   {
     "id": "salad",
@@ -419,8 +395,7 @@
     "unit_calories": {
       "serving": 80,
       "bowl": 80
-    },
-    "serving_description": "1 bowl without dressing"
+    }
   },
   {
     "id": "salad_dressing",
@@ -434,8 +409,7 @@
     "unit_calories": {
       "serving": 200,
       "bowl": 200
-    },
-    "serving_description": "1 bowl with dressing"
+    }
   },
   {
     "id": "milk_whole",
@@ -449,8 +423,7 @@
       "serving": 150,
       "cup": 150
     },
-    "calories_per_100ml": 61,
-    "serving_description": "1 cup"
+    "calories_per_100ml": 61
   },
   {
     "id": "yogurt",
@@ -464,8 +437,7 @@
     "unit_calories": {
       "serving": 150,
       "cup": 150
-    },
-    "serving_description": "1 cup"
+    }
   },
   {
     "id": "cheddar_cheese",
@@ -480,8 +452,7 @@
       "serving": 113,
       "slice": 113
     },
-    "calories_per_100g": 403,
-    "serving_description": "1 oz"
+    "calories_per_100g": 403
   },
   {
     "id": "peanut_butter",
@@ -494,8 +465,7 @@
     "unit_calories": {
       "serving": 190,
       "tbsp": 95
-    },
-    "serving_description": "2 tbsp"
+    }
   },
   {
     "id": "olive_oil",
@@ -509,8 +479,7 @@
       "serving": 119,
       "tbsp": 119,
       "tsp": 40
-    },
-    "serving_description": "1 tbsp"
+    }
   },
   {
     "id": "butter",
@@ -527,8 +496,7 @@
       "serving": 102,
       "tbsp": 102,
       "tsp": 34
-    },
-    "serving_description": "1 tbsp"
+    }
   },
   {
     "id": "soda",
@@ -545,8 +513,7 @@
     "unit_calories": {
       "serving": 150,
       "can": 150
-    },
-    "serving_description": "12 oz can"
+    }
   },
   {
     "id": "coffee_black",
@@ -560,8 +527,7 @@
     "unit_calories": {
       "serving": 2,
       "cup": 2
-    },
-    "serving_description": "1 cup"
+    }
   },
   {
     "id": "latte",
@@ -575,8 +541,7 @@
     "unit_calories": {
       "serving": 190,
       "cup": 190
-    },
-    "serving_description": "12 oz"
+    }
   },
   {
     "id": "beer",
@@ -590,8 +555,7 @@
     "unit_calories": {
       "serving": 150,
       "bottle": 150
-    },
-    "serving_description": "12 oz"
+    }
   },
   {
     "id": "wine",
@@ -605,8 +569,7 @@
     "unit_calories": {
       "serving": 120,
       "glass": 120
-    },
-    "serving_description": "5 oz"
+    }
   },
   {
     "id": "ice_cream",
@@ -619,8 +582,7 @@
     "unit_calories": {
       "serving": 137,
       "cup": 274
-    },
-    "serving_description": "1/2 cup"
+    }
   },
   {
     "id": "chocolate_bar",
@@ -636,8 +598,7 @@
       "serving": 235,
       "piece": 235,
       "item": 235
-    },
-    "serving_description": "1.5 oz"
+    }
   },
   {
     "id": "cookie",
@@ -651,8 +612,7 @@
       "serving": 150,
       "piece": 150,
       "item": 150
-    },
-    "serving_description": "1 medium cookie"
+    }
   },
   {
     "id": "pancake",
@@ -667,8 +627,7 @@
       "serving": 90,
       "piece": 90,
       "item": 90
-    },
-    "serving_description": "1 medium pancake"
+    }
   },
   {
     "id": "waffle",
@@ -683,8 +642,7 @@
       "serving": 218,
       "piece": 218,
       "item": 218
-    },
-    "serving_description": "1 waffle"
+    }
   },
   {
     "id": "taco",
@@ -698,8 +656,7 @@
       "serving": 170,
       "piece": 170,
       "item": 170
-    },
-    "serving_description": "1 taco"
+    }
   },
   {
     "id": "burrito",
@@ -714,8 +671,7 @@
       "serving": 450,
       "piece": 450,
       "item": 450
-    },
-    "serving_description": "1 regular burrito"
+    }
   },
   {
     "id": "sushi_roll",
@@ -731,8 +687,7 @@
     "unit_calories": {
       "serving": 300,
       "roll": 300
-    },
-    "serving_description": "1 roll"
+    }
   },
   {
     "id": "granola_bar",
@@ -748,8 +703,7 @@
       "serving": 190,
       "piece": 190,
       "item": 190
-    },
-    "serving_description": "1 bar"
+    }
   },
   {
     "id": "almonds",
@@ -762,8 +716,7 @@
     "unit_calories": {
       "serving": 164
     },
-    "calories_per_100g": 579,
-    "serving_description": "1 oz"
+    "calories_per_100g": 579
   },
   {
     "id": "baked_potato",
@@ -782,8 +735,7 @@
       "piece": 160,
       "item": 160
     },
-    "calories_per_100g": 93,
-    "serving_description": "1 medium potato"
+    "calories_per_100g": 93
   },
   {
     "id": "sweet_potato",
@@ -798,8 +750,7 @@
       "piece": 180,
       "item": 180
     },
-    "calories_per_100g": 86,
-    "serving_description": "1 medium"
+    "calories_per_100g": 86
   },
   {
     "id": "buckwheat_cooked",
@@ -815,8 +766,7 @@
       "serving": 155,
       "cup": 155
     },
-    "calories_per_100g": 110,
-    "serving_description": "1 cup cooked"
+    "calories_per_100g": 110
   },
   {
     "id": "oat_flakes",
@@ -831,8 +781,7 @@
     "unit_calories": {
       "serving": 150
     },
-    "calories_per_100g": 389,
-    "serving_description": "40 g dry"
+    "calories_per_100g": 389
   },
   {
     "id": "cottage_cheese",
@@ -847,8 +796,7 @@
       "serving": 100,
       "cup": 220
     },
-    "calories_per_100g": 98,
-    "serving_description": "100 g"
+    "calories_per_100g": 98
   },
   {
     "id": "kefir",
@@ -863,8 +811,7 @@
       "cup": 120,
       "glass": 120
     },
-    "calories_per_100ml": 50,
-    "serving_description": "1 cup (240 ml)"
+    "calories_per_100ml": 50
   },
   {
     "id": "sour_cream",
@@ -878,8 +825,7 @@
       "serving": 60,
       "tbsp": 60
     },
-    "calories_per_100g": 200,
-    "serving_description": "2 tbsp"
+    "calories_per_100g": 200
   },
   {
     "id": "greek_yogurt",
@@ -893,8 +839,7 @@
       "serving": 100,
       "cup": 200
     },
-    "calories_per_100g": 59,
-    "serving_description": "170 g"
+    "calories_per_100g": 59
   },
   {
     "id": "mozzarella",
@@ -908,8 +853,7 @@
       "serving": 85,
       "slice": 85
     },
-    "calories_per_100g": 280,
-    "serving_description": "1 oz"
+    "calories_per_100g": 280
   },
   {
     "id": "chicken_thigh",
@@ -925,8 +869,7 @@
       "serving": 180,
       "piece": 180
     },
-    "calories_per_100g": 209,
-    "serving_description": "3 oz cooked"
+    "calories_per_100g": 209
   },
   {
     "id": "turkey_breast",
@@ -942,8 +885,7 @@
       "serving": 135,
       "piece": 135
     },
-    "calories_per_100g": 135,
-    "serving_description": "3 oz cooked"
+    "calories_per_100g": 135
   },
   {
     "id": "pork_chop",
@@ -959,8 +901,7 @@
       "serving": 230,
       "piece": 230
     },
-    "calories_per_100g": 242,
-    "serving_description": "3 oz cooked"
+    "calories_per_100g": 242
   },
   {
     "id": "tuna_canned",
@@ -976,8 +917,7 @@
       "serving": 120,
       "can": 120
     },
-    "calories_per_100g": 116,
-    "serving_description": "1 small can"
+    "calories_per_100g": 116
   },
   {
     "id": "shrimp",
@@ -991,8 +931,7 @@
     "unit_calories": {
       "serving": 100
     },
-    "calories_per_100g": 99,
-    "serving_description": "100 g"
+    "calories_per_100g": 99
   },
   {
     "id": "tomato",
@@ -1008,8 +947,7 @@
       "piece": 22,
       "item": 22
     },
-    "calories_per_100g": 18,
-    "serving_description": "1 medium tomato"
+    "calories_per_100g": 18
   },
   {
     "id": "cucumber",
@@ -1025,8 +963,7 @@
       "piece": 30,
       "item": 30
     },
-    "calories_per_100g": 16,
-    "serving_description": "1 medium cucumber"
+    "calories_per_100g": 16
   },
   {
     "id": "carrot",
@@ -1042,8 +979,7 @@
       "piece": 25,
       "item": 25
     },
-    "calories_per_100g": 41,
-    "serving_description": "1 medium carrot"
+    "calories_per_100g": 41
   },
   {
     "id": "broccoli",
@@ -1057,8 +993,7 @@
       "serving": 55,
       "cup": 55
     },
-    "calories_per_100g": 35,
-    "serving_description": "1 cup"
+    "calories_per_100g": 35
   },
   {
     "id": "potato_boiled",
@@ -1077,8 +1012,7 @@
       "piece": 160,
       "item": 160
     },
-    "calories_per_100g": 87,
-    "serving_description": "1 medium potato"
+    "calories_per_100g": 87
   },
   {
     "id": "mashed_potato",
@@ -1093,8 +1027,7 @@
       "serving": 210,
       "cup": 210
     },
-    "calories_per_100g": 90,
-    "serving_description": "1 cup"
+    "calories_per_100g": 90
   },
   {
     "id": "rye_bread_slice",
@@ -1110,8 +1043,7 @@
       "serving": 70,
       "slice": 70,
       "piece": 70
-    },
-    "serving_description": "1 slice"
+    }
   },
   {
     "id": "dumplings",
@@ -1125,8 +1057,7 @@
     "unit_calories": {
       "serving": 300
     },
-    "calories_per_100g": 250,
-    "serving_description": "200 g"
+    "calories_per_100g": 250
   },
   {
     "id": "borscht",
@@ -1141,8 +1072,7 @@
       "serving": 150,
       "bowl": 150
     },
-    "calories_per_100g": 60,
-    "serving_description": "1 bowl"
+    "calories_per_100g": 60
   },
   {
     "id": "cappuccino",
@@ -1160,7 +1090,6 @@
       "serving": 110,
       "cup": 110
     },
-    "serving_description": "1 cup (250 ml)",
     "calories_per_100ml": 45
   },
   {
@@ -1178,7 +1107,6 @@
       "serving": 2,
       "cup": 2
     },
-    "serving_description": "1 cup",
     "calories_per_100ml": 1
   },
   {
@@ -1195,7 +1123,6 @@
       "tbsp": 48,
       "piece": 20
     },
-    "serving_description": "1 tsp",
     "calories_per_100g": 400
   },
   {
@@ -1211,7 +1138,6 @@
       "tsp": 21,
       "tbsp": 64
     },
-    "serving_description": "1 tbsp",
     "calories_per_100g": 304
   },
   {
@@ -1229,7 +1155,6 @@
       "cup": 110,
       "glass": 110
     },
-    "serving_description": "1 cup (240 ml)",
     "calories_per_100ml": 45
   },
   {
@@ -1244,7 +1169,6 @@
       "serving": 450,
       "bowl": 450
     },
-    "serving_description": "300 g",
     "calories_per_100g": 150
   },
   {
@@ -1262,7 +1186,6 @@
       "piece": 600,
       "item": 600
     },
-    "serving_description": "1 shawarma (~300 g)",
     "calories_per_100g": 200
   },
   {
@@ -1278,7 +1201,6 @@
       "serving": 270,
       "piece": 90
     },
-    "serving_description": "3 pieces",
     "calories_per_100g": 220
   },
   {
@@ -1293,7 +1215,6 @@
       "serving": 380,
       "bowl": 380
     },
-    "serving_description": "200 g",
     "calories_per_100g": 190
   },
   {
@@ -1311,7 +1232,6 @@
       "serving": 150,
       "bowl": 150
     },
-    "serving_description": "1 bowl (300 g)",
     "calories_per_100g": 50
   },
   {
@@ -1326,7 +1246,6 @@
       "serving": 400,
       "piece": 50
     },
-    "serving_description": "200 g",
     "calories_per_100g": 200
   },
   {
@@ -1340,7 +1259,6 @@
     "unit_calories": {
       "serving": 200
     },
-    "serving_description": "2 eggs",
     "calories_per_100g": 185
   },
   {
@@ -1354,7 +1272,6 @@
     "unit_calories": {
       "serving": 180
     },
-    "serving_description": "2 eggs",
     "calories_per_100g": 196
   },
   {
@@ -1370,7 +1287,6 @@
       "serving": 220,
       "piece": 220
     },
-    "serving_description": "1 cutlet (~100 g)",
     "calories_per_100g": 230
   },
   {
@@ -1386,8 +1302,7 @@
       "serving": 200,
       "piece": 200,
       "item": 200
-    },
-    "serving_description": "1 sandwich"
+    }
   },
   {
     "id": "croissant",
@@ -1401,7 +1316,6 @@
       "piece": 270,
       "item": 270
     },
-    "serving_description": "1 croissant",
     "calories_per_100g": 406
   },
   {
@@ -1416,7 +1330,6 @@
       "tbsp": 90,
       "tsp": 30
     },
-    "serving_description": "1 tbsp",
     "calories_per_100g": 620
   }
 ]

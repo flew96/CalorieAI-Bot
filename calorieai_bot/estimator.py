@@ -1,24 +1,19 @@
 """Локальная оценка калорий: разбор текста + поиск по базе продуктов.
 
 Работает без интернета и без API-ключей. Сопоставление — fuzzy-поиск
-(rapidfuzz) по названиям и синонимам с простым стеммингом русских слов;
-опционально — гибрид с эмбеддингами sentence-transformers (USE_NEURAL=1).
+(rapidfuzz) по названиям и синонимам с простым стеммингом русских слов.
 """
 
 from __future__ import annotations
 
 import json
-import logging
 import re
-import threading
 from dataclasses import dataclass
 from pathlib import Path
 
 from rapidfuzz import fuzz
 
 from .models import EstimateResult, FoodEntry, trim_float
-
-logger = logging.getLogger(__name__)
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "data" / "food_db.json"
 
@@ -310,7 +305,6 @@ class FoodItem:
     name_ru: str
     aliases: tuple[str, ...]
     unit_calories: dict[str, float]
-    serving_description: str
     calories_per_100g: float | None = None
     calories_per_100ml: float | None = None
 
@@ -328,7 +322,6 @@ def load_food_db(path: Path | str = DEFAULT_DB_PATH) -> list[FoodItem]:
             name_ru=raw.get("name_ru", raw["name"]),
             aliases=tuple(raw.get("aliases", [])),
             unit_calories=raw["unit_calories"],
-            serving_description=raw.get("serving_description", "1 serving"),
             calories_per_100g=raw.get("calories_per_100g"),
             calories_per_100ml=raw.get("calories_per_100ml"),
         )
@@ -376,29 +369,6 @@ class FuzzyMatcher:
         scores = self.scores(text)
         best = max(range(len(scores)), key=scores.__getitem__)
         return self.items[best], scores[best]
-
-
-class HybridMatcher(FuzzyMatcher):
-    """Fuzzy + косинусная близость эмбеддингов (sentence-transformers)."""
-
-    def __init__(self, items: list[FoodItem], model_name: str) -> None:
-        super().__init__(items)
-        import numpy as np
-        from sentence_transformers import SentenceTransformer
-
-        self._np = np
-        self.model = SentenceTransformer(model_name)
-        texts = ["; ".join(item.all_names()) for item in items]
-        self.embeddings = self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
-
-    def match(self, text: str) -> tuple[FoodItem, float]:
-        np = self._np
-        query = self.model.encode([text], normalize_embeddings=True, show_progress_bar=False)[0]
-        neural = np.clip(self.embeddings @ query, 0, 1)
-        lexical = self.scores(text)
-        combined = [float(neural[i]) * 0.5 + lexical[i] * 0.5 for i in range(len(self.items))]
-        best = max(range(len(combined)), key=combined.__getitem__)
-        return self.items[best], combined[best]
 
 
 # --------------------------------------------------------------------------- #
@@ -513,40 +483,10 @@ def format_amount(quantity: float, unit: str) -> str:
 class LocalEstimator:
     mode = "local"
 
-    def __init__(
-        self,
-        db_path: Path | str = DEFAULT_DB_PATH,
-        threshold: float = 0.5,
-        use_neural: bool = False,
-        model_name: str = "",
-    ) -> None:
+    def __init__(self, db_path: Path | str = DEFAULT_DB_PATH, threshold: float = 0.5) -> None:
         self.items = load_food_db(db_path)
         self.threshold = threshold
-        self.use_neural = use_neural
-        self.model_name = model_name
-        self._matcher: FuzzyMatcher | None = None
-        self._lock = threading.Lock()
-        self.matcher_name = "fuzzy"
-
-    @property
-    def matcher(self) -> FuzzyMatcher:
-        # Ленивая загрузка: нейромодель грузится только при первом использовании.
-        if self._matcher is None:
-            with self._lock:
-                if self._matcher is None:
-                    self._matcher = self._build_matcher()
-        return self._matcher
-
-    def _build_matcher(self) -> FuzzyMatcher:
-        if self.use_neural:
-            try:
-                matcher = HybridMatcher(self.items, self.model_name)
-                self.matcher_name = f"hybrid ({self.model_name})"
-                logger.info("Загружена нейромодель: %s", self.model_name)
-                return matcher
-            except Exception as exc:
-                logger.warning("Нейромодель недоступна (%s), использую fuzzy-поиск.", exc)
-        return FuzzyMatcher(self.items)
+        self.matcher = FuzzyMatcher(self.items)
 
     def _match_one(self, text: str) -> tuple[FoodItem | None, float]:
         item, score = self.matcher.match(strip_quantity_units(text) or text)
@@ -588,4 +528,4 @@ class LocalEstimator:
                 "Не смог уверенно определить продукты. Попробуйте проще, например: «200 г гречки и 2 яйца».",
                 unclear=unclear,
             )
-        return EstimateResult(items=entries, unclear=unclear, source="local", model=self.matcher_name)
+        return EstimateResult(items=entries, unclear=unclear, source="local")

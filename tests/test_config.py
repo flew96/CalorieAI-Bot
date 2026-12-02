@@ -11,7 +11,6 @@ def env(monkeypatch):
         "OPENAI_MODEL",
         "TIMEZONE",
         "ADMIN_IDS",
-        "USE_NEURAL",
         "SIMILARITY_THRESHOLD",
     ]:
         monkeypatch.delenv(key, raising=False)

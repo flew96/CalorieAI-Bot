@@ -24,11 +24,7 @@ AI_UNAVAILABLE = "ИИ сейчас недоступен, попробуйте �
 class CalorieService:
     def __init__(self, config: Config, providers: dict[str, LLMProvider] | None = None) -> None:
         self.config = config
-        self.local = LocalEstimator(
-            threshold=config.similarity_threshold,
-            use_neural=config.use_neural,
-            model_name=config.model_name,
-        )
+        self.local = LocalEstimator(threshold=config.similarity_threshold)
         self.providers = build_providers(config) if providers is None else providers
         self.last_errors: dict[str, str] = {}
 
@@ -54,7 +50,7 @@ class CalorieService:
 
     def model_for(self, mode: str) -> str:
         provider = self.providers.get(mode)
-        return provider.model if provider else self.local.matcher_name
+        return provider.model if provider else "база продуктов"
 
     # -------------------------------------------------------------- estimates
 

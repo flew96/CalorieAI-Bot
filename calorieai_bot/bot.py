@@ -113,7 +113,8 @@ def mode_keyboard(service: CalorieService, current: str) -> InlineKeyboardMarkup
     rows = []
     for mode in service.modes:
         mark = "✅ " if mode == current else ""
-        title = f"{mark}{MODE_TITLES[mode]} · {service.model_for(mode)}"
+        model = f" · {service.model_for(mode)}" if mode in service.providers else ""
+        title = f"{mark}{MODE_TITLES[mode]}{model}"
         rows.append([InlineKeyboardButton(title, callback_data=f"mode:{mode}")])
     return InlineKeyboardMarkup(rows)
 
@@ -309,7 +310,6 @@ async def debug_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         f"Ваш режим: {current_mode(context)}",
         f"Доступные режимы: {', '.join(service.modes)}",
         f"OpenAI: {escape(config.openai_model) if config.openai_api_key else 'ключ не задан'}",
-        f"Локальный матчер: {escape(service.local.matcher_name)}",
         f"Часовой пояс: {config.timezone}",
     ]
     for mode, error in service.last_errors.items():
