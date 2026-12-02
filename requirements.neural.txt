@@ -1,3 +1,4 @@
+# Опционально: гибридный поиск по локальной базе с эмбеддингами (USE_NEURAL=1).
+# Тянет PyTorch (~1–2 ГБ) — на Railway лучше не ставить.
 -r requirements.txt
-sentence-transformers==2.7.0
-numpy==2.4.2
+sentence-transformers==6.3.0

@@ -1,15 +1,18 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 *.egg-info/
 .pytest_cache/
+.ruff_cache/
 
 # Env
 .env
 .venv/
 venv/
+
+# Данные бота (дневники пользователей)
+data/
+*.pickle
 
 # IDE
 .vscode/
