@@ -72,6 +72,36 @@ python main.py
 | `USE_NEURAL` | `0` | `1`: гибридный поиск с эмбеддингами (нужен `requirements.neural.txt`, тянет PyTorch) |
 | `MODEL_NAME` | `paraphrase-multilingual-MiniLM-L12-v2` | Модель эмбеддингов для `USE_NEURAL=1` |
 
+## Деплой на свой сервер (VPS)
+
+Подойдёт любой VPS на Ubuntu 24.04/26.04 или Debian 12+ (1 ядро, 1 ГБ RAM, 10 ГБ диска уже хватит). Сервер должен стоять **вне России**: OpenAI не обслуживает запросы из РФ.
+
+Подключитесь к серверу по SSH и выполните:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/flew96/CalorieAI-Bot/main/deploy/install.sh | sudo bash
+```
+
+Скрипт спросит токен бота, ключ OpenAI и ваш Telegram ID, проверит их и запустит бота как systemd-сервис с автоперезапуском. Где что лежит:
+
+- код: `/opt/calorieai-bot`;
+- настройки: `/etc/calorieai-bot/bot.env`;
+- дневники пользователей: `/var/lib/calorieai-bot`.
+
+Обновить бота до свежей версии из `main` можно той же командой: настройки и данные сохранятся.
+
+```bash
+journalctl -u calorieai-bot -f
+```
+
+```bash
+sudo systemctl restart calorieai-bot
+```
+
+Первая команда показывает логи в реальном времени, вторая перезапускает бота (например, после правки `bot.env`).
+
+> Один токен бота не может работать в двух местах сразу. Перед запуском на VPS остановите бота на Railway.
+
 ## Деплой в Railway
 
 1. Создайте сервис из этого репозитория. Railway подхватит `railway.json` и `.python-version` и запустит `python main.py`.
